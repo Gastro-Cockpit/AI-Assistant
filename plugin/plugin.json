@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "gastro-cockpit",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Run your restaurant's staff from the chat: the daily briefing, the weekly schedule, sick reports and the month-end check in Gastro Cockpit, the shift planning and time tracking app for restaurants in Germany.",
 	"author": {
 		"name": "Gastro Cockpit GmbH",
@@ -37,8 +37,8 @@
 					"What is still open before payroll?"
 				],
 				"brandColor": "#FFA000",
-				"composerIcon": "./.claude-plugin/icon.png",
-				"logo": "./.claude-plugin/icon.png"
+				"composerIcon": "./icon.png",
+				"logo": "./icon.png"
 			},
 			"onboardingSkill": "./skills/einrichten/SKILL.md",
 			"review": {

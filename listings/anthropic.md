@@ -105,7 +105,8 @@ listing text from `plugin/README.md`, and lists the plugin on Claude Code, Cowor
 has no text fields for the listing: to change it, change these files and publish a new version.
 
 Validation warns `UNKNOWN_KEY` for `documentationUrl`, `supportUrl`, `privacyPolicyUrl` and `termsOfServiceUrl`:
-Claude Code ignores them, and the directory reads them for the listing. No action needed.
+Claude Code ignores them, and the directory reads them for the listing. Since 1.0.2 it also warns `ICON_MISSING`:
+the directory took the icon when the plugin was first submitted and keeps it. No action needed.
 
 **Data handling** (step 4 of 6):
 
@@ -122,12 +123,14 @@ Claude Code ignores them, and the directory reads them for the listing. No actio
 > working-time records. Details: https://gastro-cockpit.de/datenschutz-app/ (sections 13 and V).
 
 The plugin sits in a subfolder because the directory then scans only that folder. From an organization that
-Anthropic has not verified, it refuses a version with any file other than Markdown, text, JSON, YAML and images,
-and any `CLAUDE.md`, and it holds a version for a reviewer when a file downloads code or reads a secret. With the
-plugin at the repository root, the first submission (2026-11-05) was refused for the `justfile`, held for
-`.github/workflows/publish-mcp.yml`, and refused on 2026-11-26 for `.claude/CLAUDE.md`. The `plugin.json` beside
-`skills/` (Agent Plugins format, for ChatGPT) is noted and ignored by Claude. The first submission was withdrawn,
-and the plugin was submitted again from `plugin` on 2026-11-26.
+Anthropic has not verified, it refuses a version with any file other than Markdown, text, JSON and YAML, any
+`CLAUDE.md`, and any image or font that the live version does not carry; it holds a version for a reviewer when a
+file downloads code or reads a secret. With the plugin at the repository root, the first submission (2026-11-05)
+was refused for the `justfile`, held for `.github/workflows/publish-mcp.yml`, and refused on 2026-11-26 for
+`.claude/CLAUDE.md`. The `plugin.json` beside `skills/` (Agent Plugins format, for ChatGPT) is noted and ignored by
+Claude. The first submission was withdrawn, and the plugin was submitted again from `plugin` on 2026-11-26. Its
+version 1.0.1 was refused on 2026-12-03 for `plugin/.claude-plugin/icon.png`, since no version is live yet; 1.0.2
+moves the icon to the repository root. The appeal of 1.0.1 (open until 2027-06-03) stays unused.
 
 Auto-publish is off and new versions arrive by scheduled check only (about every 6 hours): `plugin/` also carries
 the OpenAI manifest, so every version is published by hand. Tracking a release tag instead would make auto-publish

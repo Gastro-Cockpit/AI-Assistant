@@ -10,13 +10,13 @@ there) and runs at `https://mcp.gastro-cockpit.de/mcp`. Nothing here is server c
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `plugin/`                               | The plugin folder: what both directories ship, and the only folder Claude's directory scans                                                                   |
 | `plugin/.claude-plugin/plugin.json`     | Plugin manifest for Claude                                                                                                                                    |
-| `plugin/.claude-plugin/icon.png`        | The app icon, 1024 px square; the directory takes it only the first time the plugin is saved; `server.json` links it by its raw GitHub URL on `main`          |
 | `plugin/.mcp.json`                      | The one remote MCP server the plugin connects, for Claude                                                                                                     |
 | `plugin/plugin.json`, `plugin/mcp.json` | The same plugin and server for ChatGPT (Agent Plugins format), with the listing, review cases, countries and German translation under `extensions.com.openai` |
 | `plugin/skills/<name>/SKILL.md`         | One folder per skill; the folder name equals the skill's `name`                                                                                               |
 | `plugin/README.md`, `plugin/LICENSE`    | Both directories require them; the README is the listing text of the Claude plugin                                                                            |
 | `README.md`                             | The repository README on GitHub; it points to `plugin/README.md`, and its License section repeats the one there; change both                                  |
 | `LICENSE`                               | A copy of `plugin/LICENSE` for the rest of the repository, at the root where GitHub shows it; change both                                                     |
+| `icon.png`                              | The app icon, 1024 px; outside `plugin/`, where Claude's directory refuses images; the OpenAI ZIP adds it, `server.json` links it on `main`                   |
 | `listings/`                             | What we enter in the Claude and ChatGPT portals, English with a German version                                                                                |
 | `server.json`                           | The entry `de.gastro-cockpit/mcp` in the official MCP Registry                                                                                                |
 | `.github/workflows/publish-mcp.yml`     | Publishes `server.json` to the registry when a `v*` tag is pushed                                                                                             |
@@ -47,11 +47,13 @@ there) and runs at `https://mcp.gastro-cockpit.de/mcp`. Nothing here is server c
   docs also catches `pub` when OpenSSL prints 16 bytes per line.
 - **Skills only.** No commands, agents, hooks or `bin/`: OpenAI drops commands and agents, refuses hooks, and a
   top-level `bin/` stops claude.ai from installing the plugin.
-- **Only Markdown, text, JSON, YAML and images in `plugin/`.** Claude's directory scans only that folder and
-  refuses a version from an organization it has not verified when a file there is of another type, starts with
-  `#!`, is a package manager config such as `pnpm-workspace.yaml`, is a `CLAUDE.md` or `AGENTS.md`, or is not UTF-8.
-  It holds a version for a reviewer when a file there downloads code or reads a secret. Everything the plugin does
-  not ship, this file and the workflows included, stays outside `plugin/`.
+- **Only Markdown, text, JSON and YAML in `plugin/`.** Claude's directory scans only that folder and refuses a
+  version from an organization it has not verified when a file there is of another type, starts with `#!`, is a
+  package manager config such as `pnpm-workspace.yaml`, is a `CLAUDE.md` or `AGENTS.md`, or is not UTF-8. It also
+  refuses an image or a font that the live version does not carry, since its check cannot read them; the plugin has
+  no live version yet, so no image may go in. It holds a version for a reviewer when a file there downloads code or
+  reads a secret. Everything the plugin does not ship, this file and the workflows included, stays outside
+  `plugin/`.
 - **Provider-neutral skills.** Never name Claude or ChatGPT in a skill; write "the person" for the user. The text
   instructs the model in English and keeps the German example phrases in the `description`, because those are
   what the model matches against.
@@ -75,12 +77,13 @@ there) and runs at `https://mcp.gastro-cockpit.de/mcp`. Nothing here is server c
     the version the same as in `lint.yml`: another version rewrites files that CI then rejects.
   - `claude plugin validate plugin` must print `✔ Validation passed`.
   - The version check at the end of `lint.yml`.
-- The OpenAI upload is a ZIP of `plugin.json`, `mcp.json`, `.claude-plugin/` (for the icon), `skills/`, `README.md`
-  and `LICENSE` of `plugin/` from the last commit, at the root of the ZIP; uncommitted changes stay out:
+- The OpenAI upload is a ZIP of `plugin.json`, `mcp.json`, `skills/`, `README.md` and `LICENSE` of `plugin/` and of
+  the root `icon.png`, from the last commit, at the root of the ZIP; uncommitted changes stay out:
 
   ```sh
-  mkdir -p dist && git archive --format=zip -o "dist/gastro-cockpit-$(jq -r .version plugin/plugin.json).zip" \
-    HEAD:plugin plugin.json mcp.json .claude-plugin skills README.md LICENSE
+  mkdir -p dist && git show HEAD:icon.png > dist/icon.png && git archive --format=zip --add-file=dist/icon.png \
+    -o "dist/gastro-cockpit-$(jq -r .version plugin/plugin.json).zip" \
+    HEAD:plugin plugin.json mcp.json skills README.md LICENSE
   ```
 
 ## Commits
