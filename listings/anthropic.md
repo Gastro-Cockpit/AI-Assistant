@@ -105,8 +105,8 @@ listing text from `plugin/README.md`, and lists the plugin on Claude Code, Cowor
 has no text fields for the listing: to change it, change these files and publish a new version.
 
 Validation warns `UNKNOWN_KEY` for `documentationUrl`, `supportUrl`, `privacyPolicyUrl` and `termsOfServiceUrl`:
-Claude Code ignores them, and the directory reads them for the listing. Since 1.0.2 it also warns `ICON_MISSING`:
-the directory took the icon when the plugin was first submitted and keeps it. No action needed.
+Claude Code ignores them, and the directory reads them for the listing. Since 1.0.2 it also warns `ICON_MISSING`.
+Adding the file again does not help: the directory takes an icon only when a plugin is first saved or submitted.
 
 **Data handling** (step 4 of 6):
 
@@ -129,8 +129,18 @@ file downloads code or reads a secret. With the plugin at the repository root, t
 was refused for the `justfile`, held for `.github/workflows/publish-mcp.yml`, and refused on 2026-11-26 for
 `.claude/CLAUDE.md`. The `plugin.json` beside `skills/` (Agent Plugins format, for ChatGPT) is noted and ignored by
 Claude. The first submission was withdrawn, and the plugin was submitted again from `plugin` on 2026-11-26. Its
-version 1.0.1 was refused on 2026-12-03 for `plugin/.claude-plugin/icon.png`, since no version is live yet; 1.0.2
-moves the icon to the repository root. The appeal of 1.0.1 (open until 2027-06-03) stays unused.
+version 1.0.1 was refused on 2026-12-03 for `plugin/.claude-plugin/icon.png`, since no version was live then; 1.0.2
+moved the icon to the repository root and is published (2026-12-16).
+
+**Open with Anthropic** (mail to directory@anthropic.com, 2026-12-16):
+
+- Pairing: the docs say a connector and a bundle from the same organization can be paired, but the portal shows no
+  control for it. The plugin search on claude.ai lists the two as separate entries.
+- Icon: that search shows the plugin with a Git icon instead of our logo.
+
+**Verified status:** `gastro-cockpit.de` is proven for the organization (TXT record
+`anthropic-directory-verification`, zone file in the Documentation repository). The status itself is not requested
+yet: "Submissions", "Help and appeals", "Request verified".
 
 Auto-publish is off and new versions arrive by scheduled check only (about every 6 hours): `plugin/` also carries
 the OpenAI manifest, so every version is published by hand. Tracking a release tag instead would make auto-publish

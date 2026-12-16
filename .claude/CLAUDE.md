@@ -50,8 +50,8 @@ there) and runs at `https://mcp.gastro-cockpit.de/mcp`. Nothing here is server c
 - **Only Markdown, text, JSON and YAML in `plugin/`.** Claude's directory scans only that folder and refuses a
   version from an organization it has not verified when a file there is of another type, starts with `#!`, is a
   package manager config such as `pnpm-workspace.yaml`, is a `CLAUDE.md` or `AGENTS.md`, or is not UTF-8. It also
-  refuses an image or a font that the live version does not carry, since its check cannot read them; the plugin has
-  no live version yet, so no image may go in. It holds a version for a reviewer when a file there downloads code or
+  refuses an image or a font that the live version does not carry, since its check cannot read them; the live
+  version (1.0.2) carries none, so no image may go in. It holds a version for a reviewer when a file there downloads code or
   reads a secret. Everything the plugin does not ship, this file and the workflows included, stays outside
   `plugin/`.
 - **Provider-neutral skills.** Never name Claude or ChatGPT in a skill; write "the person" for the user. The text
