@@ -3,7 +3,7 @@
 [Gastro Cockpit](https://gastro-cockpit.de) is staff scheduling, time tracking and payroll preparation for restaurants.
 This plugin connects an AI assistant, such as Claude or ChatGPT, to Gastro Cockpit: the assistant reads the
 schedule, the team, hours, requests and labor cost of your locations and, after your yes in the chat, plans shifts,
-publishes the week and decides requests. The MCP server itself is not part of this repository.
+publishes the week and records your decisions on requests. The MCP server itself is not part of this repository.
 
 ## Use it
 

@@ -34,9 +34,9 @@ website and for reference.
 >
 > Ask in your own words, for example "What's going on today?", "Plan next week", "Anna called in sick, who can
 > cover?" or "What is still open before payroll?". Claude plans the open shifts of a week with the same planner as
-> the app, proposes replacements, decides vacation and time-off requests, corrects tracked time and publishes the
-> schedule. Every change is shown to you first and made only after you confirm it; your staff see it in the app
-> as if you had made it there.
+> the app, proposes replacements, records your decisions on vacation and time-off requests, corrects tracked time
+> and publishes the schedule. Every change is shown to you first and made only after you confirm it; your staff
+> see it in the app as if you had made it there.
 >
 > Who can connect: every owner of a location, and a manager when the owner allows it in the app. You need a
 > Gastro Cockpit account; you sign in with a code sent to your email or with your password and choose the
@@ -161,9 +161,10 @@ safe.
 >
 > Frag in deinen eigenen Worten, zum Beispiel „Was ist heute los?“, „Plan mir die nächste Woche“, „Anna hat sich
 > krank gemeldet, wer kann einspringen?“ oder „Was fehlt noch für die Lohnabrechnung?“. Claude plant die offenen
-> Schichten einer Woche mit derselben Planung wie die App, schlägt Ersatz vor, entscheidet Urlaubs- und
-> Freistellungsanträge, korrigiert erfasste Zeiten und veröffentlicht den Dienstplan. Jede Änderung zeigt er dir
-> vorher und trägt sie erst nach deinem Ja ein; dein Team sieht sie in der App, als hättest du sie dort gemacht.
+> Schichten einer Woche mit derselben Planung wie die App, schlägt Ersatz vor, trägt deine Entscheidungen zu
+> Urlaubs- und Freistellungsanträgen ein, korrigiert erfasste Zeiten und veröffentlicht den Dienstplan. Jede
+> Änderung zeigt er dir vorher und trägt sie erst nach deinem Ja ein; dein Team sieht sie in der App, als hättest
+> du sie dort gemacht.
 >
 > Verbinden kann jeder Inhaber eines Standorts und ein Manager, wenn der Inhaber es ihm in der App erlaubt. Du
 > brauchst ein Gastro-Cockpit-Konto; du meldest dich mit einem Code per E-Mail oder mit deinem Passwort an und
