@@ -130,7 +130,9 @@ was refused for the `justfile`, held for `.github/workflows/publish-mcp.yml`, an
 `.claude/CLAUDE.md`. The `plugin.json` beside `skills/` (Agent Plugins format, for ChatGPT) is noted and ignored by
 Claude. The first submission was withdrawn, and the plugin was submitted again from `plugin` on 2026-11-26. Its
 version 1.0.1 was refused on 2026-12-03 for `plugin/.claude-plugin/icon.png`, since no version was live then; 1.0.2
-moved the icon to the repository root and is published (2026-12-16).
+moved the icon to the repository root and is published (2026-12-16). 1.0.3 was refused on 2026-12-22
+(`DP_TAG_BOUNCE`), because no text said what the server's tools send, publish, delete, pay or change access to;
+since 1.0.4 "What it can do in your name" in `plugin/README.md` says it.
 
 **Open with Anthropic** (mail to directory@anthropic.com, 2026-12-16):
 

@@ -65,7 +65,9 @@ there) and runs at `https://mcp.gastro-cockpit.de/mcp`. Nothing here is server c
   `shortDescription` ≤ 30, `longDescription` ≤ 4,000, starter prompts ≤ 128, exactly five positive and three
   negative review cases. Count before you change a text.
 - **The README** needs at least 40 words outside code blocks and says what the plugin does, how to use it and
-  what data it sends.
+  what data it sends. "What it can do in your name" names everything the server's write tools send, publish,
+  delete or change; Claude's directory refuses a version without it. The tools are in the app's
+  `backend/apps/assistant/tools/`, whose `registry.py` points back here.
 - **Facts come from the app repository,** not from memory: who may connect (`connectable_location_q`), what the
   assistant never sees (the data policy in `backend/apps/assistant/tools/registry.py`), and the privacy policy at
   <https://gastro-cockpit.de/datenschutz-app/> (section 13).

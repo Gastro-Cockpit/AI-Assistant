@@ -29,6 +29,27 @@ Then ask in your own words. Five skills cover the everyday jobs:
 - **monatsabschluss**: "Was fehlt noch für die Lohnabrechnung?" Lists what is open before the payroll.
 - **einrichten**: "Was fehlt noch bis zum ersten Dienstplan?" Takes a new business through its setup, one step at a time.
 
+## What it can do in your name
+
+Before every change the assistant shows you what will happen and waits for your yes in the chat. A change runs with
+your own rights in Gastro Cockpit, and your staff see it as if you had made it in the app. The tools of the server can:
+
+- **Publish**: make days of the schedule visible to your staff, or turn them back into a draft.
+- **Send**: notify your staff in the app and by push, for example when you publish days, put someone on a published
+  shift, decide a request or correct recorded time. Write a message to an employee on a request, in your name. Switch
+  the monthly email with the working times to the owner on or off (owners only).
+- **Delete**: single shifts, all shifts of a day, areas, skills and the revenue of a day. A deleted skill also
+  disappears from every employee and shift.
+- **Create and change**: shifts and who works them, shift templates, areas, skills, revenue, recorded working time and
+  the settings of the location, for example breaks, clock-in rules and the labor cost target.
+- **Approve or reject requests**, as you decide: vacation, time off, time corrections, spontaneous shifts, shift
+  requests, shift swaps and, only when an owner shares health data, sick leave. This books vacation days and hours,
+  which count in the payroll preparation.
+- **Change what staff can see**: one setting shows or hides the shifts of colleagues.
+
+The tools cannot pay anyone or move money. They cannot invite or remove people, change roles or give anyone access to
+an account.
+
 ## Data
 
 The plugin stores nothing itself. Your questions go to your AI provider, and the assistant exchanges the data it

@@ -3,7 +3,7 @@
 	"name": "de.gastro-cockpit/mcp",
 	"title": "Gastro Cockpit",
 	"description": "Plan shifts, cover sick days and check payroll for your restaurant, straight from the chat.",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"websiteUrl": "https://gastro-cockpit.de",
 	"icons": [
 		{
